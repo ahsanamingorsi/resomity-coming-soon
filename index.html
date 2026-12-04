@@ -1,271 +1,600 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resomity | Coming Soon</title>
-  <meta name="description" content="Resomity is launching at the University of Kotli on 30 December 2026. Learn. Share. Connect.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Resomity | Something Better Is Coming</title>
+  <meta name="description" content="Resomity is an academic platform to discover, share and access study resources. Launching at the University of Kotli on 30 December 2026.">
+  <meta name="theme-color" content="#080F20">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --rs-primary: #3B5BDB;
-      --rs-primary-soft: #EDF1FF;
-      --rs-secondary-text: #0F766E;
-      --rs-bg: #F7F9FD;
-      --rs-surface: #FFFFFF;
-      --rs-text: #182238;
-      --rs-text-secondary: #5F6C82;
-      --rs-border: #E3E8F1;
-      --rs-logo-plate: transparent;
+      --bg: #080F20;
+      --surface: rgba(17, 29, 52, 0.72);
+      --surface-light: rgba(255, 255, 255, 0.045);
+      --primary: #6485FF;
+      --cyan: #38C8E8;
+      --text: #F4F7FF;
+      --muted: #9AA9C2;
+      --border: rgba(163, 184, 220, 0.13);
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --rs-primary: #8098FF;
-        --rs-primary-soft: #1D2B54;
-        --rs-secondary-text: #4CC9B5;
-        --rs-bg: #0D1424;
-        --rs-surface: #141E31;
-        --rs-text: #EDF2FF;
-        --rs-text-secondary: #A3B1C7;
-        --rs-border: #293750;
-        --rs-logo-plate: #FFFFFF;
-      }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    [hidden] { display: none !important; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       min-height: 100vh;
       min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(59, 91, 219, 0.20), transparent 48%),
+        radial-gradient(ellipse at 90% 80%, rgba(20, 184, 210, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 24px 16px;
-      background: var(--rs-bg);
-      color: var(--rs-text);
-      font-family: Inter, system-ui, sans-serif;
-      line-height: 1.6;
-      text-align: center;
+      overflow-x: hidden;
     }
 
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 720px;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-one {
+      background: #4169FF;
+      top: 15%;
+      left: -200px;
+    }
+
+    .ambient-two {
+      background: #06B6D4;
+      bottom: 0;
+      right: -200px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 40px, 1100px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+
+    header {
+      padding: 26px 0;
+    }
+
+    .header-inner {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .logo {
-      width: 220px;
-      max-width: 70%;
-      height: auto;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--rs-logo-plate);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .logo-text {
-      font: 800 28px Manrope, sans-serif;
-      color: var(--rs-primary);
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
     }
 
-    .badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--rs-primary-soft);
-      font-size: 14px;
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+    }
+
+    .header-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       font-weight: 600;
     }
 
-    h1 { font: 800 clamp(32px, 8vw, 56px)/1.15 Manrope, sans-serif; }
+    /* Main */
 
-    .tagline {
-      font: 700 clamp(18px, 4vw, 24px) Manrope, sans-serif;
-      color: var(--rs-secondary-text);
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 0 70px;
     }
 
-    .text {
-      max-width: 480px;
-      color: var(--rs-text-secondary);
+    .hero {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      animation: appear 0.9s ease both;
+    }
+
+    .launch-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(100, 133, 255, 0.25);
+      border-radius: 100px;
+      background: rgba(100, 133, 255, 0.09);
+      color: #B8C8FF;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 30px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #48D7AE;
+      box-shadow: 0 0 12px rgba(72, 215, 174, 0.8);
+    }
+
+    .hero-logo {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 10px 35px rgba(65, 105, 255, 0.2));
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -3.5px;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      background: linear-gradient(100deg, #7794FF 15%, #42CDE7 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      font-family: var(--font-heading);
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-weight: 600;
+      color: #D6E0F5;
+      margin-bottom: 13px;
+    }
+
+    .description {
+      max-width: 490px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Countdown */
+
+    .countdown-section {
+      margin: 42px auto 25px;
+    }
+
+    .countdown-heading {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
     }
 
     .countdown {
-      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-top: 16px;
+      max-width: 530px;
+      margin: 0 auto;
     }
 
-    .box, .founder {
-      background: var(--rs-surface);
-      border: 1px solid var(--rs-border);
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(24, 34, 56, 0.06);
+    .time-box {
+      padding: 20px 10px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .box { padding: 20px 8px; }
+    .time-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(100, 133, 255, 0.45);
+    }
 
     .number {
       display: block;
-      font: 800 clamp(30px, 8vw, 48px)/1.2 Manrope, sans-serif;
+      font-family: var(--font-heading);
+      font-size: clamp(27px, 5vw, 39px);
+      font-weight: 800;
+      line-height: 1.2;
       font-variant-numeric: tabular-nums;
-      color: var(--rs-primary);
+      background: linear-gradient(120deg, #FFFFFF, #9FB6FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--rs-text-secondary);
+    .time-label {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
     }
 
-    .live {
-      margin-top: 16px;
-      font: 800 32px Manrope, sans-serif;
-      color: var(--rs-primary);
+    .launch-date {
+      color: #B8C8E5;
+      font-size: 13px;
+      margin-top: 18px;
     }
 
-    .date { margin-top: 8px; font-weight: 600; }
+    .live-message {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      color: #48D7AE;
+      margin: 35px 0;
+    }
+
+    /* Founder */
 
     .founder {
-      width: 100%;
-      margin-top: 24px;
-      padding: 24px 16px;
+      width: min(100%, 530px);
+      margin: 55px auto 0;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(17, 29, 52, 0.45);
+      text-align: center;
     }
 
-    .founder h2 { font: 700 22px Manrope, sans-serif; }
+    .founder-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
 
-    .founder p { color: var(--rs-text-secondary); }
+    .founder h2 {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
 
-    .email {
-      display: inline-block;
-      padding: 10px 0;
-      color: var(--rs-primary);
-      overflow-wrap: anywhere;
+    .founder-role {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .founder-email {
+      color: #83A0FF;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+
+    .founder-email:hover {
+      color: var(--cyan);
     }
 
     .socials {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
-      list-style: none;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
     }
 
     .socials a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid var(--rs-border);
-      border-radius: 10px;
-      background: var(--rs-primary-soft);
-      color: var(--rs-text);
-      font-size: 14px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #C2CEE4;
+      font-size: 11px;
       font-weight: 600;
-      text-decoration: none;
+      transition: all 0.2s ease;
     }
 
-    .socials a:hover { border-color: var(--rs-primary); }
-
-    a:focus-visible {
-      outline: 3px solid var(--rs-secondary-text);
-      outline-offset: 2px;
+    .socials a:hover {
+      color: white;
+      border-color: var(--primary);
+      background: rgba(100, 133, 255, 0.12);
     }
+
+    /* Footer */
 
     footer {
-      padding-top: 24px;
-      font-size: 14px;
-      color: var(--rs-text-secondary);
+      position: relative;
+      z-index: 1;
+      padding: 23px 0;
+      border-top: 1px solid var(--border);
     }
 
-    @media (max-width: 480px) {
-      .countdown { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      color: #71809A;
+      font-size: 11px;
+    }
+
+    .footer-tagline {
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 30px, 1100px);
+      }
+
+      header {
+        padding: 19px 0;
+      }
+
+      .header-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      main {
+        padding: 45px 0 55px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-logo {
+        width: 88px;
+        height: 88px;
+      }
+
+      .countdown {
+        gap: 7px;
+      }
+
+      .time-box {
+        padding: 15px 5px;
+        border-radius: 12px;
+      }
+
+      .number {
+        font-size: clamp(23px, 7vw, 31px);
+      }
+
+      .time-label {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+      }
+
+      .founder {
+        margin-top: 42px;
+        padding: 19px 12px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <img class="logo" src="resomity-logo.png" alt="Resomity"
-         onerror="this.hidden = true; document.getElementById('logo-text').hidden = false;">
-    <p class="logo-text" id="logo-text" hidden>Resomity</p>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <p class="badge">Launching at University of Kotli</p>
-    <h1>Coming Soon</h1>
-    <p class="tagline">Learn. Share. Connect.</p>
-    <p class="text">An academic platform to share and find study resources.</p>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Resomity home">
+        <img src="resomity-logo.png" alt="">
+        <span class="brand-name">Resomity</span>
+      </a>
 
-    <div class="countdown" id="countdown" role="timer" aria-label="Time left until launch">
-      <div class="box"><span class="number" id="days">00</span><span class="label">Days</span></div>
-      <div class="box"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
-      <div class="box"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
-      <div class="box"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+      <span class="header-label">A new learning experience</span>
     </div>
+  </header>
 
-    <p class="live" id="live" role="status" hidden>We are live!</p>
-    <p class="date" id="date">Launching on 30 December 2026</p>
+  <main>
+    <div class="container">
+      <section class="hero" aria-labelledby="main-heading">
 
-    <section class="founder" aria-labelledby="founder-name">
-      <p>Meet the founder</p>
-      <h2 id="founder-name">Ahsan Amin Gorsi</h2>
-      <a class="email" href="mailto:ahsanamingorsi@gmail.com">ahsanamingorsi@gmail.com</a>
+        <div class="launch-status">
+          <span class="status-dot"></span>
+          Launching at University of Kotli
+        </div>
 
-      <ul class="socials">
-        <li><a href="https://github.com/ahsanamingorsi" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/ahsanamingorsi" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://www.facebook.com/ahsanamingorsi" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://www.instagram.com/ahsanamingorsi" target="_blank" rel="noopener">Instagram</a></li>
-        <!-- WhatsApp: replace 92XXXXXXXXXX with your number, then remove these comment marks
-        <li><a href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></li>
-        -->
-      </ul>
-    </section>
+        <div>
+          <img
+            class="hero-logo"
+            src="resomity-logo.png"
+            alt="Resomity logo"
+          >
+        </div>
+
+        <h1 id="main-heading">
+          Something <span>Better</span><br>
+          Is Coming.
+        </h1>
+
+        <p class="tagline">Learn. Share. Connect.</p>
+
+        <p class="description">
+          Your academic space to discover useful study resources,
+          share knowledge and connect with a growing learning community.
+        </p>
+
+        <div class="countdown-section">
+          <p class="countdown-heading">The launch begins in</p>
+
+          <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until launch">
+            <div class="time-box">
+              <span class="number" id="days">00</span>
+              <span class="time-label">Days</span>
+            </div>
+
+            <div class="time-box">
+              <span class="number" id="hours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+
+            <div class="time-box">
+              <span class="number" id="minutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+
+            <div class="time-box">
+              <span class="number" id="seconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <p class="launch-date" id="launch-date">
+            Official launch: 30 December 2026
+          </p>
+
+          <p class="live-message" id="live-message" role="status" hidden>
+            Resomity is now live!
+          </p>
+        </div>
+
+        <section class="founder" aria-labelledby="founder-name">
+          <p class="founder-label">The person behind Resomity</p>
+          <h2 id="founder-name">Ahsan Amin Gorsi</h2>
+          <p class="founder-role">Founder, Resomity</p>
+
+          <a class="founder-email" href="mailto:ahsanamingorsi@gmail.com">
+            ahsanamingorsi@gmail.com
+          </a>
+
+          <nav class="socials" aria-label="Founder social profiles">
+            <a href="https://github.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/ahsanamingorsi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.facebook.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </nav>
+        </section>
+
+      </section>
+    </div>
   </main>
 
-  <footer>&copy; 2026 Resomity</footer>
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Resomity. All rights reserved.</span>
+      <span class="footer-tagline">LEARN. SHARE. CONNECT.</span>
+    </div>
+  </footer>
 
   <script>
-    // Launch time: 30 December 2026, 12:00 AM Pakistan time (UTC+5)
+    // Launch date: 30 December 2026, 12:00 AM Pakistan Standard Time
     const launchDate = new Date("2026-12-30T00:00:00+05:00").getTime();
-    let timer;
 
-    function show(id, value) {
-      document.getElementById(id).textContent = String(value).padStart(2, "0");
+    const countdown = document.getElementById("countdown");
+    const launchDateText = document.getElementById("launch-date");
+    const liveMessage = document.getElementById("live-message");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateValue(id, value) {
+      document.getElementById(id).textContent =
+        String(value).padStart(2, "0");
     }
 
     function updateCountdown() {
-      const left = launchDate - Date.now();
+      const remaining = launchDate - Date.now();
 
-      if (left <= 0) {
-        document.getElementById("countdown").hidden = true;
-        document.getElementById("date").hidden = true;
-        document.getElementById("live").hidden = false;
+      if (remaining <= 0) {
+        countdown.hidden = true;
+        launchDateText.hidden = true;
+        liveMessage.hidden = false;
         clearInterval(timer);
         return;
       }
 
-      const totalSeconds = Math.floor(left / 1000);
+      const totalSeconds = Math.floor(remaining / 1000);
 
-      show("days", Math.floor(totalSeconds / 86400));
-      show("hours", Math.floor((totalSeconds % 86400) / 3600));
-      show("minutes", Math.floor((totalSeconds % 3600) / 60));
-      show("seconds", totalSeconds % 60);
+      updateValue("days", Math.floor(totalSeconds / 86400));
+      updateValue("hours", Math.floor((totalSeconds % 86400) / 3600));
+      updateValue("minutes", Math.floor((totalSeconds % 3600) / 60));
+      updateValue("seconds", totalSeconds % 60);
     }
 
-    timer = setInterval(updateCountdown, 1000);
     updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
