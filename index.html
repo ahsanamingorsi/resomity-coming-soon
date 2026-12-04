@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resomity | Coming Soon</title>
-  <meta name="description" content="Resomity is coming soon. Learn. Share. Connect.">
+  <meta name="description" content="Resomity is launching at the University of Kotli on 30 December 2026. Learn. Share. Connect.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,14 +84,11 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--rs-primary-soft);
-      color: var(--rs-text);
       font-size: 14px;
       font-weight: 600;
     }
 
-    h1 {
-      font: 800 clamp(32px, 8vw, 56px)/1.15 Manrope, sans-serif;
-    }
+    h1 { font: 800 clamp(32px, 8vw, 56px)/1.15 Manrope, sans-serif; }
 
     .tagline {
       font: 700 clamp(18px, 4vw, 24px) Manrope, sans-serif;
@@ -112,13 +108,14 @@
       margin-top: 16px;
     }
 
-    .box {
-      padding: 20px 8px;
+    .box, .founder {
       background: var(--rs-surface);
       border: 1px solid var(--rs-border);
       border-radius: 14px;
       box-shadow: 0 8px 24px rgba(24, 34, 56, 0.06);
     }
+
+    .box { padding: 20px 8px; }
 
     .number {
       display: block;
@@ -141,6 +138,53 @@
 
     .date { margin-top: 8px; font-weight: 600; }
 
+    .founder {
+      width: 100%;
+      margin-top: 24px;
+      padding: 24px 16px;
+    }
+
+    .founder h2 { font: 700 22px Manrope, sans-serif; }
+
+    .founder p { color: var(--rs-text-secondary); }
+
+    .email {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--rs-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      list-style: none;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--rs-border);
+      border-radius: 10px;
+      background: var(--rs-primary-soft);
+      color: var(--rs-text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .socials a:hover { border-color: var(--rs-primary); }
+
+    a:focus-visible {
+      outline: 3px solid var(--rs-secondary-text);
+      outline-offset: 2px;
+    }
+
     footer {
       padding-top: 24px;
       font-size: 14px;
@@ -158,7 +202,7 @@
          onerror="this.hidden = true; document.getElementById('logo-text').hidden = false;">
     <p class="logo-text" id="logo-text" hidden>Resomity</p>
 
-    <p class="badge">Something new is on the way</p>
+    <p class="badge">Launching at University of Kotli</p>
     <h1>Coming Soon</h1>
     <p class="tagline">Learn. Share. Connect.</p>
     <p class="text">An academic platform to share and find study resources.</p>
@@ -172,6 +216,22 @@
 
     <p class="live" id="live" role="status" hidden>We are live!</p>
     <p class="date" id="date">Launching on 30 December 2026</p>
+
+    <section class="founder" aria-labelledby="founder-name">
+      <p>Meet the founder</p>
+      <h2 id="founder-name">Ahsan Amin Gorsi</h2>
+      <a class="email" href="mailto:ahsanamingorsi@gmail.com">ahsanamingorsi@gmail.com</a>
+
+      <ul class="socials">
+        <li><a href="https://github.com/ahsanamingorsi" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ahsanamingorsi" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/ahsanamingorsi" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/ahsanamingorsi" target="_blank" rel="noopener">Instagram</a></li>
+        <!-- WhatsApp: replace 92XXXXXXXXXX with your number, then remove these comment marks
+        <li><a href="https://wa.me/92XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></li>
+        -->
+      </ul>
+    </section>
   </main>
 
   <footer>&copy; 2026 Resomity</footer>
