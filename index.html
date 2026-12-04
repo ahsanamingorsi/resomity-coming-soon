@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Resomity | Coming Soon</title>
-  <meta name="description" content="Resomity is an academic platform to discover and share study resources. Launching at the University of Kotli on 30 December 2026.">
+  <meta name="description" content="Discover study resources, share knowledge and connect with a growing academic community. Resomity launches at the University of Kotli on 30 December 2026.">
   <meta name="theme-color" content="#080F20">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
     :root {
       --bg: #080F20;
       --panel: #101D34;
-      --primary: #6485FF;
+      --primary: #7893FF;
       --cyan: #38C8E8;
       --text: #F4F7FF;
       --muted: #9AA9C2;
@@ -27,9 +27,9 @@
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     [hidden] {
@@ -48,12 +48,49 @@
       height: 100svh;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at 15% 15%, rgba(59, 91, 219, 0.19), transparent 35%),
-        radial-gradient(ellipse at 90% 85%, rgba(20, 184, 210, 0.10), transparent 35%),
+        radial-gradient(ellipse at 15% 15%, rgba(59, 91, 219, 0.2), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(20, 184, 210, 0.1), transparent 35%),
         var(--bg);
       color: var(--text);
       font-family: var(--body);
+    }
+
+    /* Background wordmark */
+
+    body::before {
+      content: "RESOMITY";
+      position: fixed;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      white-space: nowrap;
+      font-family: var(--heading);
+      font-size: clamp(100px, 21vw, 310px);
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(150, 175, 255, 0.09);
+      opacity: 0.8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 15, 32, 0.05),
+        rgba(8, 15, 32, 0.45)
+      );
+      pointer-events: none;
     }
 
     a {
@@ -63,68 +100,74 @@
 
     .container {
       width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
+      margin-inline: auto;
     }
 
-    /* Header */
+    /* Navigation */
 
     header {
-      width: 100%;
       padding: 20px 0;
+      position: relative;
+      z-index: 2;
     }
 
     .header-content {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
+      position: relative;
+      font-family: var(--heading);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.8px;
+      line-height: 1;
     }
 
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      flex-shrink: 0;
+    .brand-first {
+      color: #F4F7FF;
     }
 
-    .brand-fallback {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--primary), var(--cyan));
-      color: white;
-      font: 800 23px var(--heading);
+    .brand-last {
+      background: linear-gradient(110deg, #8BA2FF, #42CDE7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .brand-name {
-      font: 800 20px var(--heading);
-      letter-spacing: -0.8px;
+    .brand::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 30px;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
     }
 
     .header-label {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
     }
 
-    /* Main screen */
+    /* Main layout */
 
     main {
       min-height: 0;
       display: grid;
       place-items: center;
       padding: 12px 0;
+      position: relative;
+      z-index: 1;
     }
 
     .hero {
@@ -224,15 +267,18 @@
       font-weight: 600;
     }
 
-    /* Countdown panel */
+    /* Launch countdown */
 
     .launch-panel {
       width: 100%;
       padding: clamp(22px, 3vw, 34px);
       border: 1px solid var(--border);
       border-radius: 22px;
-      background:
-        linear-gradient(145deg, rgba(25, 43, 75, 0.9), rgba(13, 25, 45, 0.9));
+      background: linear-gradient(
+        145deg,
+        rgba(25, 43, 75, 0.88),
+        rgba(13, 25, 45, 0.88)
+      );
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(20px);
     }
@@ -304,6 +350,8 @@
     footer {
       padding: 16px 0;
       border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
     }
 
     .footer-content {
@@ -330,7 +378,7 @@
       color: #8EA7FF;
     }
 
-    /* Smaller laptops and tablets */
+    /* Tablet and mobile */
 
     @media (max-width: 760px) {
       .hero {
@@ -381,13 +429,9 @@
         margin-top: 15px;
         padding-top: 12px;
       }
-
-      .footer-content {
-        justify-content: center;
-      }
     }
 
-    /* Small mobile screens */
+    /* Small phones */
 
     @media (max-width: 480px) {
       .container {
@@ -395,17 +439,11 @@
       }
 
       header {
-        padding: 13px 0;
+        padding: 15px 0;
       }
 
-      .brand img,
-      .brand-fallback {
-        width: 35px;
-        height: 35px;
-      }
-
-      .brand-name {
-        font-size: 17px;
+      .brand {
+        font-size: 22px;
       }
 
       .header-label {
@@ -461,23 +499,21 @@
       .socials {
         gap: 14px;
       }
+
+      body::before {
+        font-size: 26vw;
+      }
     }
 
-    /* Short-height screens */
+    /* Compact layout for short screens */
 
-    @media (max-height: 650px) {
+    @media (max-height: 700px) {
       header {
         padding: 10px 0;
       }
 
-      .brand img,
-      .brand-fallback {
-        width: 33px;
-        height: 33px;
-      }
-
       .hero {
-        gap: 20px;
+        gap: 18px;
       }
 
       .status {
@@ -523,24 +559,24 @@
 
     @media (max-width: 760px) and (max-height: 760px) {
       .hero {
-        gap: 15px;
+        gap: 13px;
       }
 
       .founder {
-        margin-top: 10px;
+        margin-top: 9px;
       }
 
       .launch-panel {
-        padding: 15px;
+        padding: 14px;
       }
 
       .panel-description {
-        margin-bottom: 10px;
+        margin-bottom: 9px;
       }
 
       .date {
-        margin-top: 10px;
-        padding-top: 9px;
+        margin-top: 9px;
+        padding-top: 8px;
       }
     }
 
@@ -560,14 +596,8 @@
   <header>
     <div class="container header-content">
 
-      <a class="brand" href="#" aria-label="Resomity">
-        <img
-          src="./resomity-logo.png"
-          alt="Resomity logo"
-          onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
-        >
-        <span class="brand-fallback" hidden>R</span>
-        <span class="brand-name">Resomity</span>
+      <a class="brand" href="#" aria-label="Resomity home">
+        <span class="brand-first">reso</span><span class="brand-last">mity</span>
       </a>
 
       <span class="header-label">A new learning experience</span>
