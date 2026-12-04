@@ -5,50 +5,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Resomity | Something Better Is Coming</title>
-  <meta name="description" content="Resomity is an academic platform to discover, share and access study resources. Launching at the University of Kotli on 30 December 2026.">
+  <title>Resomity | Coming Soon</title>
+  <meta name="description" content="Resomity is an academic platform to discover and share study resources. Launching at the University of Kotli on 30 December 2026.">
   <meta name="theme-color" content="#080F20">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #080F20;
-      --surface: rgba(17, 29, 52, 0.72);
-      --surface-light: rgba(255, 255, 255, 0.045);
+      --panel: #101D34;
       --primary: #6485FF;
       --cyan: #38C8E8;
       --text: #F4F7FF;
       --muted: #9AA9C2;
-      --border: rgba(163, 184, 220, 0.13);
-      --font-heading: 'Manrope', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --border: rgba(163, 184, 220, 0.14);
+      --heading: "Manrope", sans-serif;
+      --body: "DM Sans", sans-serif;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(59, 91, 219, 0.20), transparent 48%),
-        radial-gradient(ellipse at 90% 80%, rgba(20, 184, 210, 0.08), transparent 35%),
+        radial-gradient(ellipse at 15% 15%, rgba(59, 91, 219, 0.19), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(20, 184, 210, 0.10), transparent 35%),
         var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
+      font-family: var(--body);
     }
 
     a {
@@ -56,106 +61,98 @@
       text-decoration: none;
     }
 
-    .ambient {
-      position: fixed;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.12;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .ambient-one {
-      background: #4169FF;
-      top: 15%;
-      left: -200px;
-    }
-
-    .ambient-two {
-      background: #06B6D4;
-      bottom: 0;
-      right: -200px;
-    }
-
     .container {
-      position: relative;
-      z-index: 1;
-      width: min(100% - 40px, 1100px);
-      margin-inline: auto;
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
     /* Header */
 
     header {
-      padding: 26px 0;
+      width: 100%;
+      padding: 20px 0;
     }
 
-    .header-inner {
+    .header-content {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .brand img {
       width: 42px;
       height: 42px;
       object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-fallback {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: white;
+      font: 800 23px var(--heading);
     }
 
     .brand-name {
-      font-family: var(--font-heading);
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.7px;
+      font: 800 20px var(--heading);
+      letter-spacing: -0.8px;
     }
 
     .header-label {
       color: var(--muted);
       font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
       font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
-    /* Main */
+    /* Main screen */
 
     main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 0 70px;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px 0;
     }
 
     .hero {
       width: 100%;
-      max-width: 760px;
-      text-align: center;
-      animation: appear 0.9s ease both;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: clamp(30px, 6vw, 85px);
     }
 
-    .launch-status {
+    /* Intro */
+
+    .intro {
+      min-width: 0;
+    }
+
+    .status {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 15px;
+      padding: 8px 13px;
+      margin-bottom: 25px;
       border: 1px solid rgba(100, 133, 255, 0.25);
-      border-radius: 100px;
-      background: rgba(100, 133, 255, 0.09);
-      color: #B8C8FF;
-      font-size: 12px;
+      border-radius: 50px;
+      background: rgba(100, 133, 255, 0.08);
+      color: #B9C9FF;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      margin-bottom: 30px;
     }
 
     .status-dot {
@@ -163,289 +160,394 @@
       height: 7px;
       border-radius: 50%;
       background: #48D7AE;
-      box-shadow: 0 0 12px rgba(72, 215, 174, 0.8);
-    }
-
-    .hero-logo {
-      width: 108px;
-      height: 108px;
-      object-fit: contain;
-      margin-bottom: 25px;
-      filter: drop-shadow(0 10px 35px rgba(65, 105, 255, 0.2));
+      box-shadow: 0 0 10px rgba(72, 215, 174, 0.7);
     }
 
     h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(42px, 7vw, 76px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -3.5px;
-      margin-bottom: 18px;
+      max-width: 650px;
+      margin-bottom: 20px;
+      font: 800 clamp(38px, 5.2vw, 67px)/1.12 var(--heading);
+      letter-spacing: -3px;
     }
 
     h1 span {
-      background: linear-gradient(100deg, #7794FF 15%, #42CDE7 85%);
-      -webkit-background-clip: text;
-      background-clip: text;
       color: transparent;
+      background: linear-gradient(100deg, #819CFF, #42CDE7);
+      background-clip: text;
+      -webkit-background-clip: text;
     }
 
     .tagline {
-      font-family: var(--font-heading);
-      font-size: clamp(17px, 2.5vw, 21px);
-      font-weight: 600;
-      color: #D6E0F5;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
+      color: #DCE6FA;
+      font: 700 clamp(16px, 2vw, 20px) var(--heading);
     }
 
     .description {
-      max-width: 490px;
-      margin: 0 auto;
+      max-width: 430px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.8;
     }
 
-    /* Countdown */
-
-    .countdown-section {
-      margin: 42px auto 25px;
+    .founder {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
     }
 
-    .countdown-heading {
+    .founder-avatar {
+      width: 39px;
+      height: 39px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(100, 133, 255, 0.12);
+      color: #AFC1FF;
+      font: 700 13px var(--heading);
+    }
+
+    .founder-info p:first-child {
       color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 10px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 17px;
+    }
+
+    .founder-info p:last-child {
+      margin-top: 3px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Countdown panel */
+
+    .launch-panel {
+      width: 100%;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(25, 43, 75, 0.9), rgba(13, 25, 45, 0.9));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(20px);
+    }
+
+    .panel-heading {
+      margin-bottom: 7px;
+      font: 700 19px var(--heading);
+    }
+
+    .panel-description {
+      margin-bottom: 25px;
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 530px;
-      margin: 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .time-box {
-      padding: 20px 10px;
+      min-width: 0;
+      padding: 15px 3px;
       border: 1px solid var(--border);
-      border-radius: 17px;
-      background: var(--surface);
-      backdrop-filter: blur(15px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .time-box:hover {
-      transform: translateY(-4px);
-      border-color: rgba(100, 133, 255, 0.45);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      text-align: center;
     }
 
     .number {
       display: block;
-      font-family: var(--font-heading);
-      font-size: clamp(27px, 5vw, 39px);
-      font-weight: 800;
-      line-height: 1.2;
+      color: #AFC1FF;
+      font: 800 clamp(22px, 3vw, 34px)/1.2 var(--heading);
       font-variant-numeric: tabular-nums;
-      background: linear-gradient(120deg, #FFFFFF, #9FB6FF);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
 
     .time-label {
       display: block;
       margin-top: 7px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 1.4px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
     }
 
-    .launch-date {
-      color: #B8C8E5;
-      font-size: 13px;
-      margin-top: 18px;
+    .date {
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+      color: #C4D0E6;
+      font-size: 12px;
+    }
+
+    .date strong {
+      color: white;
+      font-weight: 700;
     }
 
     .live-message {
-      font-family: var(--font-heading);
-      font-size: 28px;
-      font-weight: 800;
+      margin-top: 25px;
       color: #48D7AE;
-      margin: 35px 0;
-    }
-
-    /* Founder */
-
-    .founder {
-      width: min(100%, 530px);
-      margin: 55px auto 0;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(17, 29, 52, 0.45);
-      text-align: center;
-    }
-
-    .founder-label {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .founder h2 {
-      font-family: var(--font-heading);
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .founder-role {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 13px;
-    }
-
-    .founder-email {
-      color: #83A0FF;
-      font-size: 13px;
-      transition: color 0.2s ease;
-    }
-
-    .founder-email:hover {
-      color: var(--cyan);
-    }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 18px;
-    }
-
-    .socials a {
-      padding: 8px 13px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #C2CEE4;
-      font-size: 11px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .socials a:hover {
-      color: white;
-      border-color: var(--primary);
-      background: rgba(100, 133, 255, 0.12);
+      font: 800 23px var(--heading);
     }
 
     /* Footer */
 
     footer {
-      position: relative;
-      z-index: 1;
-      padding: 23px 0;
+      padding: 16px 0;
       border-top: 1px solid var(--border);
     }
 
-    .footer-inner {
+    .footer-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      color: #71809A;
+      gap: 16px;
+      color: #8291AA;
       font-size: 11px;
     }
 
-    .footer-tagline {
-      letter-spacing: 1px;
-      font-weight: 600;
+    .socials {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
-    [hidden] {
-      display: none !important;
+    .socials a {
+      transition: color 0.2s ease;
     }
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .socials a:hover {
+      color: #8EA7FF;
     }
 
-    @media (max-width: 600px) {
-      .container {
-        width: min(100% - 30px, 1100px);
+    /* Smaller laptops and tablets */
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 520px;
+        margin: auto;
       }
 
-      header {
-        padding: 19px 0;
+      .intro {
+        text-align: center;
       }
 
-      .header-label {
-        font-size: 9px;
-        letter-spacing: 1px;
-      }
-
-      main {
-        padding: 45px 0 55px;
+      .status {
+        margin-bottom: 16px;
       }
 
       h1 {
+        margin-inline: auto;
+        margin-bottom: 12px;
+        font-size: clamp(36px, 7vw, 50px);
         letter-spacing: -2px;
       }
 
-      .hero-logo {
-        width: 88px;
-        height: 88px;
-      }
-
-      .countdown {
-        gap: 7px;
-      }
-
-      .time-box {
-        padding: 15px 5px;
-        border-radius: 12px;
-      }
-
-      .number {
-        font-size: clamp(23px, 7vw, 31px);
-      }
-
-      .time-label {
-        font-size: 9px;
-        letter-spacing: 0.8px;
+      .description {
+        margin-inline: auto;
+        font-size: 13px;
       }
 
       .founder {
-        margin-top: 42px;
-        padding: 19px 12px;
+        justify-content: center;
+        margin-top: 17px;
       }
 
-      .footer-inner {
+      .launch-panel {
+        padding: 19px;
+      }
+
+      .panel-heading {
+        font-size: 17px;
+      }
+
+      .panel-description {
+        margin-bottom: 15px;
+      }
+
+      .date {
+        margin-top: 15px;
+        padding-top: 12px;
+      }
+
+      .footer-content {
+        justify-content: center;
+      }
+    }
+
+    /* Small mobile screens */
+
+    @media (max-width: 480px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      header {
+        padding: 13px 0;
+      }
+
+      .brand img,
+      .brand-fallback {
+        width: 35px;
+        height: 35px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .header-label {
+        max-width: 125px;
+        font-size: 9px;
+        text-align: right;
+      }
+
+      .hero {
+        gap: 19px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 9vw, 43px);
+      }
+
+      .description {
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .founder {
+        margin-top: 12px;
+      }
+
+      .launch-panel {
+        padding: 17px 13px;
+        border-radius: 17px;
+      }
+
+      .time-box {
+        padding: 12px 2px;
+      }
+
+      .number {
+        font-size: clamp(21px, 7vw, 28px);
+      }
+
+      .time-label {
+        font-size: 8px;
+      }
+
+      footer {
+        padding: 12px 0;
+      }
+
+      .footer-content {
         flex-direction: column;
-        text-align: center;
+        gap: 9px;
+        font-size: 10px;
+      }
+
+      .socials {
+        gap: 14px;
+      }
+    }
+
+    /* Short-height screens */
+
+    @media (max-height: 650px) {
+      header {
+        padding: 10px 0;
+      }
+
+      .brand img,
+      .brand-fallback {
+        width: 33px;
+        height: 33px;
+      }
+
+      .hero {
+        gap: 20px;
+      }
+
+      .status {
+        margin-bottom: 12px;
+        padding: 6px 11px;
+      }
+
+      h1 {
+        margin-bottom: 9px;
+        font-size: clamp(34px, 5vw, 48px);
+      }
+
+      .description {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .founder {
+        margin-top: 15px;
+      }
+
+      .launch-panel {
+        padding: 18px;
+      }
+
+      .panel-description {
+        margin-bottom: 14px;
+      }
+
+      .time-box {
+        padding: 10px 2px;
+      }
+
+      .date {
+        margin-top: 13px;
+        padding-top: 10px;
+      }
+
+      footer {
+        padding: 9px 0;
+      }
+    }
+
+    @media (max-width: 760px) and (max-height: 760px) {
+      .hero {
+        gap: 15px;
+      }
+
+      .founder {
+        margin-top: 10px;
+      }
+
+      .launch-panel {
+        padding: 15px;
+      }
+
+      .panel-description {
+        margin-bottom: 10px;
+      }
+
+      .date {
+        margin-top: 10px;
+        padding-top: 9px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
@@ -454,53 +556,70 @@
 </head>
 
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
 
   <header>
-    <div class="container header-inner">
-      <a class="brand" href="#" aria-label="Resomity home">
-        <img src="resomity-logo.png" alt="">
+    <div class="container header-content">
+
+      <a class="brand" href="#" aria-label="Resomity">
+        <img
+          src="./resomity-logo.png"
+          alt="Resomity logo"
+          onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+        >
+        <span class="brand-fallback" hidden>R</span>
         <span class="brand-name">Resomity</span>
       </a>
 
       <span class="header-label">A new learning experience</span>
+
     </div>
   </header>
 
   <main>
     <div class="container">
-      <section class="hero" aria-labelledby="main-heading">
 
-        <div class="launch-status">
-          <span class="status-dot"></span>
-          Launching at University of Kotli
+      <section class="hero">
+
+        <div class="intro">
+
+          <div class="status">
+            <span class="status-dot"></span>
+            Launching at University of Kotli
+          </div>
+
+          <h1>
+            Your academic world,
+            <span>reimagined.</span>
+          </h1>
+
+          <p class="tagline">Learn. Share. Connect.</p>
+
+          <p class="description">
+            Discover useful study resources, share knowledge
+            and connect with a growing academic community.
+          </p>
+
+          <div class="founder">
+            <div class="founder-avatar">AG</div>
+
+            <div class="founder-info">
+              <p>Founded by</p>
+              <p>Ahsan Amin Gorsi</p>
+            </div>
+          </div>
+
         </div>
 
-        <div>
-          <img
-            class="hero-logo"
-            src="resomity-logo.png"
-            alt="Resomity logo"
-          >
-        </div>
+        <div class="launch-panel">
 
-        <h1 id="main-heading">
-          Something <span>Better</span><br>
-          Is Coming.
-        </h1>
+          <h2 class="panel-heading">Something is on the way.</h2>
 
-        <p class="tagline">Learn. Share. Connect.</p>
-
-        <p class="description">
-          Your academic space to discover useful study resources,
-          share knowledge and connect with a growing learning community.
-        </p>
-
-        <div class="countdown-section">
-          <p class="countdown-heading">The launch begins in</p>
+          <p class="panel-description">
+            Our launch starts in
+          </p>
 
           <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until launch">
+
             <div class="time-box">
               <span class="number" id="days">00</span>
               <span class="time-label">Days</span>
@@ -520,56 +639,55 @@
               <span class="number" id="seconds">00</span>
               <span class="time-label">Seconds</span>
             </div>
+
           </div>
 
-          <p class="launch-date" id="launch-date">
-            Official launch: 30 December 2026
+          <p class="date" id="launch-date">
+            Official launch: <strong>30 December 2026</strong>
           </p>
 
           <p class="live-message" id="live-message" role="status" hidden>
             Resomity is now live!
           </p>
+
         </div>
 
-        <section class="founder" aria-labelledby="founder-name">
-          <p class="founder-label">The person behind Resomity</p>
-          <h2 id="founder-name">Ahsan Amin Gorsi</h2>
-          <p class="founder-role">Founder, Resomity</p>
-
-          <a class="founder-email" href="mailto:ahsanamingorsi@gmail.com">
-            ahsanamingorsi@gmail.com
-          </a>
-
-          <nav class="socials" aria-label="Founder social profiles">
-            <a href="https://github.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/ahsanamingorsi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.facebook.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a href="https://www.instagram.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </nav>
-        </section>
-
       </section>
+
     </div>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>© <span id="year">2026</span> Resomity. All rights reserved.</span>
-      <span class="footer-tagline">LEARN. SHARE. CONNECT.</span>
+    <div class="container footer-content">
+
+      <span>
+        © <span id="year">2026</span> Resomity. All rights reserved.
+      </span>
+
+      <nav class="socials" aria-label="Founder social links">
+        <a href="mailto:ahsanamingorsi@gmail.com">Contact</a>
+        <a href="https://github.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ahsanamingorsi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/ahsanamingorsi" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+
     </div>
   </footer>
 
   <script>
-    // Launch date: 30 December 2026, 12:00 AM Pakistan Standard Time
+    // 30 December 2026, 12:00 AM Pakistan Standard Time
     const launchDate = new Date("2026-12-30T00:00:00+05:00").getTime();
 
     const countdown = document.getElementById("countdown");
     const launchDateText = document.getElementById("launch-date");
     const liveMessage = document.getElementById("live-message");
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-    function updateValue(id, value) {
+    let timer = null;
+
+    function setValue(id, value) {
       document.getElementById(id).textContent =
         String(value).padStart(2, "0");
     }
@@ -581,20 +699,28 @@
         countdown.hidden = true;
         launchDateText.hidden = true;
         liveMessage.hidden = false;
-        clearInterval(timer);
+
+        if (timer !== null) {
+          clearInterval(timer);
+        }
+
         return;
       }
 
       const totalSeconds = Math.floor(remaining / 1000);
 
-      updateValue("days", Math.floor(totalSeconds / 86400));
-      updateValue("hours", Math.floor((totalSeconds % 86400) / 3600));
-      updateValue("minutes", Math.floor((totalSeconds % 3600) / 60));
-      updateValue("seconds", totalSeconds % 60);
+      setValue("days", Math.floor(totalSeconds / 86400));
+      setValue("hours", Math.floor((totalSeconds % 86400) / 3600));
+      setValue("minutes", Math.floor((totalSeconds % 3600) / 60));
+      setValue("seconds", totalSeconds % 60);
     }
 
     updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
+
+    if (launchDate > Date.now()) {
+      timer = setInterval(updateCountdown, 1000);
+    }
   </script>
+
 </body>
 </html>
