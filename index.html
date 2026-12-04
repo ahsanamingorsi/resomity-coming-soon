@@ -1,51 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03050B">
-<meta name="description" content="Resomity is coming soon. Learn, share, and connect in one place.">
-<title>Resomity | Coming Soon</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#03050B;--blue:#2563EB;--cyan:#06B6D4;--text:#F8FAFC;--muted:#94A3B8}
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;display:flex;flex-direction:column;overflow-x:hidden;position:relative}
-body:before{content:"";position:fixed;width:700px;height:500px;top:10%;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,80,255,.13),rgba(0,200,220,.05) 45%,transparent 70%);filter:blur(45px);pointer-events:none}
-.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to bottom,black,transparent 85%);pointer-events:none}
-nav{padding:26px 8%;display:flex;justify-content:flex-end;align-items:center;position:relative;z-index:2}
-.nav-status{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#94A3B8;display:flex;align-items:center;gap:9px}
-.dot{width:7px;height:7px;border-radius:50%;background:#06D6A0;box-shadow:0 0 12px #06D6A0;animation:pulse 1.8s infinite}
-main{flex:1;display:flex;justify-content:center;align-items:center;padding:15px 20px 75px;position:relative;z-index:1}
-.content{width:100%;max-width:1050px;text-align:center;animation:appear 1s ease both}
-.logo-container{width:100%;max-width:1000px;height:clamp(220px,35vw,380px);margin:0 auto 5px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.logo-container img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
-.status{display:inline-flex;align-items:center;gap:10px;padding:10px 17px;border:1px solid rgba(96,165,250,.2);background:rgba(37,99,235,.10);border-radius:50px;color:#93C5FD;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:15px 0 25px}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-3px;line-height:1.15;margin-bottom:20px}
-.gradient{background:linear-gradient(100deg,#60A5FA,#38BDF8,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
-.description{max-width:570px;margin:auto;font-size:15px;line-height:1.9;color:var(--muted)}
-.divider{width:55px;height:3px;border-radius:10px;margin:30px auto;background:linear-gradient(90deg,var(--blue),var(--cyan))}
-.message{font-size:13px;color:#CBD5E1}.message span{color:#38BDF8}
-footer{padding:24px 8%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.06);color:#64748B;font-size:12px;position:relative;z-index:2}
-footer strong{color:#CBD5E1}
-@keyframes pulse{50%{opacity:.35}}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){nav{padding:22px 6%}main{padding:10px 16px 65px}.logo-container{height:230px;margin-bottom:0}.status{margin:12px 0 23px;font-size:10px}h1{letter-spacing:-2px}.description{font-size:14px}footer{padding:22px 6%;flex-direction:column;gap:10px;text-align:center}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resomity | Coming Soon</title>
+  <meta name="description" content="Resomity is coming soon. Learn. Share. Connect.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rs-primary: #3B5BDB;
+      --rs-primary-soft: #EDF1FF;
+      --rs-secondary-text: #0F766E;
+      --rs-bg: #F7F9FD;
+      --rs-surface: #FFFFFF;
+      --rs-text: #182238;
+      --rs-text-secondary: #5F6C82;
+      --rs-border: #E3E8F1;
+      --rs-logo-plate: transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --rs-primary: #8098FF;
+        --rs-primary-soft: #1D2B54;
+        --rs-secondary-text: #4CC9B5;
+        --rs-bg: #0D1424;
+        --rs-surface: #141E31;
+        --rs-text: #EDF2FF;
+        --rs-text-secondary: #A3B1C7;
+        --rs-border: #293750;
+        --rs-logo-plate: #FFFFFF;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      background: var(--rs-bg);
+      color: var(--rs-text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 220px;
+      max-width: 70%;
+      height: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--rs-logo-plate);
+    }
+
+    .logo-text {
+      font: 800 28px Manrope, sans-serif;
+      color: var(--rs-primary);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--rs-primary-soft);
+      color: var(--rs-text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font: 800 clamp(32px, 8vw, 56px)/1.15 Manrope, sans-serif;
+    }
+
+    .tagline {
+      font: 700 clamp(18px, 4vw, 24px) Manrope, sans-serif;
+      color: var(--rs-secondary-text);
+    }
+
+    .text {
+      max-width: 480px;
+      color: var(--rs-text-secondary);
+    }
+
+    .countdown {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .box {
+      padding: 20px 8px;
+      background: var(--rs-surface);
+      border: 1px solid var(--rs-border);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(24, 34, 56, 0.06);
+    }
+
+    .number {
+      display: block;
+      font: 800 clamp(30px, 8vw, 48px)/1.2 Manrope, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--rs-primary);
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--rs-text-secondary);
+    }
+
+    .live {
+      margin-top: 16px;
+      font: 800 32px Manrope, sans-serif;
+      color: var(--rs-primary);
+    }
+
+    .date { margin-top: 8px; font-weight: 600; }
+
+    footer {
+      padding-top: 24px;
+      font-size: 14px;
+      color: var(--rs-text-secondary);
+    }
+
+    @media (max-width: 480px) {
+      .countdown { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
-<div class="grid"></div>
-<nav><div class="nav-status"><span class="dot"></span>Currently Building</div></nav>
-<main>
-<div class="content">
-<div class="logo-container"><img src="resomity-logo.png" alt="Resomity, Learn. Share. Connect."></div>
-<div class="status"><span class="dot"></span>Coming Soon</div>
-<h1>Something<br><span class="gradient">Better Is Coming.</span></h1>
-<p class="description">A new space to discover resources, share knowledge, connect with people, and grow together. We're building something worth waiting for.</p>
-<div class="divider"></div>
-<p class="message"><span>✦</span> Stay tuned. We're getting ready.</p>
-</div>
-</main>
-<footer><p>© 2026 <strong>Resomity</strong>. All rights reserved.</p><p>Learn. Share. Connect.</p></footer>
+  <main>
+    <img class="logo" src="resomity-logo.webp" alt="Resomity"
+         onerror="this.hidden = true; document.getElementById('logo-text').hidden = false;">
+    <p class="logo-text" id="logo-text" hidden>Resomity</p>
+
+    <p class="badge">Something new is on the way</p>
+    <h1>Coming Soon</h1>
+    <p class="tagline">Learn. Share. Connect.</p>
+    <p class="text">An academic platform to share and find study resources.</p>
+
+    <div class="countdown" id="countdown" role="timer" aria-label="Time left until launch">
+      <div class="box"><span class="number" id="days">00</span><span class="label">Days</span></div>
+      <div class="box"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="box"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="box"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+
+    <p class="live" id="live" role="status" hidden>We are live!</p>
+    <p class="date" id="date">Launching on 30 December 2026</p>
+  </main>
+
+  <footer>&copy; 2026 Resomity</footer>
+
+  <script>
+    // Launch time: 30 December 2026, 12:00 AM Pakistan time (UTC+5)
+    const launchDate = new Date("2026-12-30T00:00:00+05:00").getTime();
+    let timer;
+
+    function show(id, value) {
+      document.getElementById(id).textContent = String(value).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const left = launchDate - Date.now();
+
+      if (left <= 0) {
+        document.getElementById("countdown").hidden = true;
+        document.getElementById("date").hidden = true;
+        document.getElementById("live").hidden = false;
+        clearInterval(timer);
+        return;
+      }
+
+      const totalSeconds = Math.floor(left / 1000);
+
+      show("days", Math.floor(totalSeconds / 86400));
+      show("hours", Math.floor((totalSeconds % 86400) / 3600));
+      show("minutes", Math.floor((totalSeconds % 3600) / 60));
+      show("seconds", totalSeconds % 60);
+    }
+
+    timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
 </body>
 </html>
